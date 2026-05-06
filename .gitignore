@@ -1,0 +1,59 @@
+# Laravel runtime
+/vendor/
+/node_modules/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/public/hot
+/public/storage/*
+!/public/storage/.gitignore
+/storage/*.key
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+
+# Environment and secrets
+.env
+.env.*
+.envrc
+auth.json
+
+# IDE and OS
+.DS_Store
+.DS_Store?
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+.phpunit.result.cache
+.cache/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Build artifacts
+/public/build/
+dist/
+build/
+packaging/
+
+# Local junk
+scripts/__pycache__/
+tests/tmp/

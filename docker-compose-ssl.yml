@@ -1,0 +1,55 @@
+version: '3.3'
+
+services:
+  db:
+    image: postgres:14-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: synapse
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: synapse_password
+    volumes:
+      - ./postgresdata:/var/lib/postgresql/data
+
+  synapse:
+    image: matrixdotorg/synapse:latest
+    restart: always
+    depends_on:
+      - db
+    volumes:
+      - ./data:/data
+      - ./homeserver.yaml:/data/homeserver.yaml:ro
+    environment:
+      SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
+
+  # FluffyChat - Самый "Телеграмный" клиент, полностью на русском
+  fluffychat:
+    image: compuguy/fluffychat:latest
+    restart: always
+
+  pwa_push:
+    image: woodstagram-pwa-push:latest
+    build: ./pwa-push-gateway
+    restart: always
+    environment:
+      VAPID_SUBJECT: mailto:admin@example.com
+      VAPID_PUBLIC_KEY: ${WOODSTAGRAM_VAPID_PUBLIC_KEY}
+      VAPID_PRIVATE_KEY: ${WOODSTAGRAM_VAPID_PRIVATE_KEY}
+
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      - "8081:80"
+      - "8444:443"
+    volumes:
+      - ./nginx-ssl.conf:/etc/nginx/nginx.conf
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - synapse
+      - fluffychat
+      - pwa_push
+
+networks:
+  default:
+    name: matrix_net

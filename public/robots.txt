@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /filament
+Disallow: /api
+Disallow: /ofertaremont
+Disallow: /ofertaprodazha
+Disallow: /cookie-policy
+Disallow: /politics
+
+Sitemap: https://woodstream.online/sitemap.xml
